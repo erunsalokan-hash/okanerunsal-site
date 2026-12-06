@@ -61,7 +61,7 @@ export const films: Film[] = [
     credits: [["Writer & Director", "Okan Erünsal"], ["Producers", "Aslıhan Örün, Okan Erünsal"], ["Production", "Kaltfilm"], ["Script Consultant", "Ümit Ünal"], ["Project Consultant", "Zeynep Atakan"], ["Poster Design", "Fatma Nurcihan Kılınç"]],
     support: [
       { label: "Selected", name: "TorinoFilmLab · TFL Next", year: "2026" },
-      { label: "Selected", name: "M2 Film Lab" },
+      { label: "Selected", name: "M2 Film Lab", year: "2026" },
       { label: "Screenplay & Dialogue Writing Grant", name: "Ministry of Culture, Türkiye", year: "2025" },
     ],
     video: ccv("EysC6Hh7g7R"),
