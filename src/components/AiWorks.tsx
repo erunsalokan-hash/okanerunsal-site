@@ -18,11 +18,6 @@ export default function AiWorks() {
           transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
           className="mb-12 flex flex-col items-center text-center md:mb-16"
         >
-          <div className="mb-4 flex items-center gap-3">
-            <span className="h-px w-8 bg-stroke" />
-            <span className="text-xs uppercase tracking-[0.3em] text-muted">AI films · no camera</span>
-            <span className="h-px w-8 bg-stroke" />
-          </div>
           <h2 className="text-5xl font-light tracking-tight md:text-7xl">
             Same director, <span className="font-display italic">no camera</span>
           </h2>

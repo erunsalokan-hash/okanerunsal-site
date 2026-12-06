@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import GradientRing from "./GradientRing";
 
 type Props = {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   italic: string;
   sub: string;
@@ -20,10 +20,12 @@ export default function SectionHeader({ eyebrow, title, italic, sub, action, cen
       className={`mb-10 flex flex-col gap-6 md:mb-14 ${center ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"}`}
     >
       <div className={center ? "flex flex-col items-center" : ""}>
-        <div className="mb-4 flex items-center gap-3">
-          <span className="h-px w-8 bg-stroke" />
-          <span className="text-xs uppercase tracking-[0.3em] text-muted">{eyebrow}</span>
-        </div>
+        {eyebrow && (
+          <div className="mb-4 flex items-center gap-3">
+            <span className="h-px w-8 bg-stroke" />
+            <span className="text-xs uppercase tracking-[0.3em] text-muted">{eyebrow}</span>
+          </div>
+        )}
         <h2 className="text-4xl font-light tracking-tight md:text-5xl lg:text-6xl">
           {title} <span className="font-display italic">{italic}</span>
         </h2>

@@ -32,7 +32,6 @@ export default function Contact() {
         </div>
 
         <div className="mx-auto flex max-w-[1200px] flex-col items-center px-6 py-16 text-center md:py-24">
-          <p className="mb-4 text-xs uppercase tracking-[0.3em] text-muted">Let’s talk</p>
           <h2 className="mb-6 max-w-3xl text-4xl font-light tracking-tight md:text-6xl">
             A project on your <span className="font-display italic">mind?</span>
           </h2>

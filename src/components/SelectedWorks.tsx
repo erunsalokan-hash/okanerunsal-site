@@ -12,7 +12,7 @@ export default function SelectedWorks() {
     <section id="work" className="bg-bg py-12 md:py-16">
       <div className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-16">
         <SectionHeader
-          eyebrow="Films · shot on camera"
+          eyebrow="Films"
           title="Hands in the"
           italic="mud"
           sub="Traditional filmmaking. Real locations, real crews, real weather. From a frozen lake to a crowded night taxi."

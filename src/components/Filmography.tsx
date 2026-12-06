@@ -8,7 +8,7 @@ export default function Filmography() {
   return (
     <section className="bg-bg pb-16 pt-8 md:pb-24 md:pt-10">
       <div className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-16">
-        <SectionHeader eyebrow="Also on camera" title="More" italic="films" sub="Short films and documentaries, newest first." />
+        <SectionHeader title="More" italic="films" sub="Short films and documentaries, newest first." />
         <div className="flex flex-col gap-4">
           {list.map((f, i) => (
             <motion.div
