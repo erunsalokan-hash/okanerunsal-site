@@ -30,8 +30,13 @@ export type Film = {
   logline: string;
   body?: string[];
   laurels?: { label: string; items: string[] }[];
-  credits: string;
+  credits: [string, string][];
+  support?: { label: string; name: string; year?: string }[]; // laurel olarak gösterilen destek ve programlar
   video?: string; // iframe src
+  videoAspect?: "16/9" | "9/16";
+  gallery?: string[];
+  galleryNote?: string;
+  galleryTitle?: [string, string];
   cover: string;
   ai?: boolean;
 };
@@ -53,9 +58,36 @@ export const films: Film[] = [
       "Once Donar melts, the village’s false cheer vanishes. Ahmet cooperates with Tunç to reverse the unfolding chaos. As Tunç gets closer to the truth, he realizes this is not an isolated incident, but a crime silently shared by the entire village.",
       "It’s Not Good For You is an atmospheric tale exploring forgetting as a shield, and remembering as an inevitable reckoning.",
     ],
-    credits:
-      "Writer & Director: Okan Erünsal · Producers: Aslıhan Örün, Okan Erünsal · Kaltfilm · Script Consultant: Ümit Ünal · Project Consultant: Zeynep Atakan · Script supported by the Ministry of Culture, Turkey",
+    credits: [["Writer & Director", "Okan Erünsal"], ["Producers", "Aslıhan Örün, Okan Erünsal"], ["Production", "Kaltfilm"], ["Script Consultant", "Ümit Ünal"], ["Project Consultant", "Zeynep Atakan"], ["Poster Design", "Fatma Nurcihan Kılınç"]],
+    support: [
+      { label: "Selected", name: "TorinoFilmLab · TFL Next", year: "2026" },
+      { label: "Selected", name: "M2 Film Lab" },
+      { label: "Screenplay & Dialogue Writing Grant", name: "Ministry of Culture, Türkiye", year: "2025" },
+    ],
     video: ccv("EysC6Hh7g7R"),
+    videoAspect: "9/16",
+    galleryTitle: ["Finding the", "lake"],
+    galleryNote: "First visit to the filming location. Çengilli Village and the frozen lake, Kars, eastern Türkiye. March 2026.",
+    gallery: [
+      "/media/gallery/ingfy/02.jpg",
+      "/media/gallery/ingfy/03.jpg",
+      "/media/gallery/ingfy/04.jpg",
+      "/media/gallery/ingfy/05.jpg",
+      "/media/gallery/ingfy/06.jpg",
+      "/media/gallery/ingfy/07.jpg",
+      "/media/gallery/ingfy/08.jpg",
+      "/media/gallery/ingfy/09.jpg",
+      "/media/gallery/ingfy/10.jpg",
+      "/media/gallery/ingfy/11.jpg",
+      "/media/gallery/ingfy/12.jpg",
+      "/media/gallery/ingfy/13.jpg",
+      "/media/gallery/ingfy/14.jpg",
+      "/media/gallery/ingfy/15.jpg",
+      "/media/gallery/ingfy/16.jpg",
+      "/media/gallery/ingfy/17.jpg",
+      "/media/gallery/ingfy/18.jpg",
+      "/media/gallery/ingfy/19.jpg"
+    ],
     cover: "/media/works/its-not-good-for-you-work-in-progress.jpg",
   },
   {
@@ -67,8 +99,7 @@ export const films: Film[] = [
     logline:
       "Late at night in Istanbul, a young woman is stranded outside a metro station as the final closure announcement rings out. She offers to split a cab with another woman her age. Then the driver starts picking up strangers along the way, “they’re heading the same way”, until the back seat becomes a pressure cooker and she sits wedged in, in numb silence.",
     laurels: [{ label: "Official selection", items: ["Izmir International Short Film Festival 2026"] }],
-    credits:
-      "Writer & Director: Okan Erünsal · Producer: Aslıhan Örün · Kaltfilm · with Anlatı Gücü İttifakı and ÜniKuir",
+    credits: [["Writer & Director", "Okan Erünsal"], ["Producer", "Aslıhan Örün"], ["Production", "Kaltfilm"], ["In collaboration with", "Anlatı Gücü İttifakı, ÜniKuir"]],
     video: ccv("H9IGdDgJL5Z"),
     cover: "/media/works/no-other-way.jpg",
   },
@@ -87,7 +118,7 @@ export const films: Film[] = [
         items: ["Izmir International Short Film Festival", "Istanbul International Nartugan Film Festival", "Göbeklitepe Film Days", "Taste of Anatolia"],
       },
     ],
-    credits: "Writer & Director: Okan Erünsal · Kaltfilm · Supported by the Turkish Ministry of Culture",
+    credits: [["Writer & Director", "Okan Erünsal"], ["Production", "Kaltfilm"], ["Supported by", "Turkish Ministry of Culture"]],
     video: ccv("TC7WDwwwzya"),
     cover: "/media/works/not-in-a-million-years.jpg",
   },
@@ -118,7 +149,7 @@ export const films: Film[] = [
       },
       { label: "Market", items: ["Turkish Films Market, Cannes Film Festival"] },
     ],
-    credits: "Director: Okan Erünsal · Kaltfilm",
+    credits: [["Director", "Okan Erünsal"], ["Production", "Kaltfilm"]],
     video: ccv("2GeEYL8_uV8"),
     cover: "/media/works/blue-butterfly.jpg",
   },
@@ -128,7 +159,7 @@ export const films: Film[] = [
     year: "2024",
     kind: "Documentary",
     logline: "Musicians searching for their sound in their cities; we follow their creative process.",
-    credits: "Director, Editor & Producer: Okan Erünsal",
+    credits: [["Director, Editor & Producer", "Okan Erünsal"]],
     video: "https://www.youtube.com/embed/ob7tOiJAyGU",
     cover: "/media/works/my-city-my-voice-iii.jpg",
   },
@@ -141,7 +172,7 @@ export const films: Film[] = [
     logline:
       "Ufuk and Ömer, brothers of ten and eleven, live with their parents near the border. After a TV show about fishing, Ömer wants to go fishing, but the lake lies across the border. Their father Mesut, crushed by money worries and everything that limits them, accepts an illegal job. One by one, the whole family tries to cross its limits.",
     laurels: [{ label: "Official selection", items: ["International Uşak Short Film Festival", "Kinosmena"] }],
-    credits: "Writer & Director: Okan Erünsal · Supported by the Turkish Ministry of Culture",
+    credits: [["Writer & Director", "Okan Erünsal"], ["Supported by", "Turkish Ministry of Culture"]],
     video: ccv("7F_sVo7sNyM"),
     cover: "/media/works/had.jpg",
   },
@@ -154,7 +185,7 @@ export const films: Film[] = [
     logline:
       "Cesur has been a shopkeeper in Izmir’s Kemeraltı bazaar for 25 years. As he tells his story, he takes us on a walk through the colourful streets of Kemeraltı.",
     laurels: [{ label: "Official selection", items: ["Izmir International Short Film Festival", "Istanbul International Nartugan Film Festival"] }],
-    credits: "Director: Okan Erünsal · Kaltfilm",
+    credits: [["Director", "Okan Erünsal"], ["Production", "Kaltfilm"]],
     video: ccv("MQkbi45PImB"),
     cover: "/media/works/cess-short-doc.jpg",
   },
@@ -170,7 +201,7 @@ export const films: Film[] = [
     body: [
       "A deadpan black comedy written and directed by me, planned shot by shot as 3D previz in Blender, built from approved first frames, then generated, edited and mixed. Currently on its festival run; this is the teaser.",
     ],
-    credits: "Writer & Director: Okan Erünsal",
+    credits: [["Writer & Director", "Okan Erünsal"]],
     video: ccv("C2jMDKi9ukk"),
     cover: "/media/works/gag-bird-terror-ai-short-film.jpg",
   },
@@ -186,7 +217,7 @@ export const films: Film[] = [
     body: [
       "A deadpan Christmas comedy written, directed and edited by me for the CapCut #4KforSeedance25 Christmas AI Film Challenge. Every shot was blocked in Blender as 3D previz, built from an approved first frame, tested as a Seedance 2.5 draft and finished in 4K. Santa, eight kids, two parents and a pug stay the same from wides to close-ups.",
     ],
-    credits: "Writer, Director & Editor: Okan Erünsal",
+    credits: [["Writer, Director & Editor", "Okan Erünsal"], ["Made for", "CapCut #4KforSeedance25 Christmas AI Film Challenge"]],
     video: ccv("2mGKSq4I7cs"),
     cover: "/media/works/santa-the-yes-ai-short-film.jpg",
   },
