@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import Hls from "hls.js";
 
 // .m3u8 (HLS) ya da normal .mp4 oynatır.
 export default function BgVideo({ src, poster, className = "" }: { src: string; poster?: string; className?: string }) {
@@ -8,16 +7,24 @@ export default function BgVideo({ src, poster, className = "" }: { src: string; 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    let hls: Hls | null = null;
+    let hls: { destroy: () => void } | null = null;
+    let cancelled = false;
     if (src.endsWith(".m3u8")) {
-      if (Hls.isSupported()) {
-        hls = new Hls();
-        hls.loadSource(src);
-        hls.attachMedia(video);
-      } else if (video.canPlayType("application/vnd.apple.mpegurl")) video.src = src;
+      if (video.canPlayType("application/vnd.apple.mpegurl")) video.src = src;
+      else
+        import("hls.js").then(({ default: Hls }) => {
+          if (cancelled || !Hls.isSupported()) return;
+          const h = new Hls();
+          h.loadSource(src);
+          h.attachMedia(video);
+          hls = h;
+        });
     } else video.src = src;
     video.play().catch(() => {});
-    return () => hls?.destroy();
+    return () => {
+      cancelled = true;
+      hls?.destroy();
+    };
   }, [src]);
 
   return (
