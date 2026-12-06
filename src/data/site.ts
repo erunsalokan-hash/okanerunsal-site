@@ -1,0 +1,210 @@
+// Tüm metinler ve linkler burada. Siteyi güncellemek için çoğu zaman sadece bu dosya yeter.
+
+export const site = {
+  name: "Okan Erünsal",
+  initials: "OE",
+  email: "okanerunsal@kaltfilm.com",
+  heroVideo: "/media/video/hero.mp4",
+  heroPoster: "/media/works/no-other-way.jpg",
+  portrait: "/media/okan-erunsal.jpg",
+  roles: ["director", "writer", "producer", "AI filmmaker"],
+  socials: [
+    { label: "Instagram", href: "https://instagram.com/okanerunsal" },
+    { label: "Vimeo", href: "https://vimeo.com/okanerunsal" },
+    { label: "Kaltfilm", href: "https://www.kaltfilm.com/" },
+  ],
+  bio: [
+    "A graduate of Istanbul University’s Department of Radio, Cinema, and Television, Okan Erünsal is the co-founder of Kaltfilm, a production house that executes human rights-oriented projects for major international NGOs with a high-end cinematic perspective. He bridges extensive professional production expertise with a directorial vision that blends social impact with aesthetic depth.",
+    "Following his debut film Mavi Kelebek (2019), which was featured in the Turkish Films Market at the Cannes Film Festival, he wrote and directed the short films Had (2020) and Hiçbir Türlü (2022) with the support of the Ministry of Culture.",
+    "Currently, Okan Erünsal is developing his first feature film, Bu Size İyi Gelmiyor, awarded the Ministry of Culture’s Screenplay Development Grant. His work explores the intersections of memory, conscience, and social amnesia through a multidisciplinary cinematic lens.",
+  ],
+};
+
+export type Film = {
+  slug: string;
+  title: string;
+  year: string;
+  kind: string;
+  duration?: string;
+  logline: string;
+  body?: string[];
+  laurels?: { label: string; items: string[] }[];
+  credits: string;
+  video?: string; // iframe src
+  cover: string;
+  ai?: boolean;
+};
+
+const ccv = (id: string) =>
+  `https://www-ccv.adobe.io/v1/player/ccv/${id}/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View`;
+
+export const films: Film[] = [
+  {
+    slug: "its-not-good-for-you",
+    title: "It’s Not Good For You",
+    year: "2026",
+    kind: "Feature film · In development",
+    logline:
+      "The fragile existence of Ercek Village, built on years of collective forgetting, begins to shatter when a thawing lake magically awakens long-buried memories.",
+    body: [
+      "Ercek Village is an eerie place built around a lake they call “Donar” (The Freezer), which has been frozen for years. Here, the dead are forgotten; no names are carved on gravestones. However, unlike the others, middle-school-aged Ahmet remembers the dead. With the unexpected thawing of Donar, two children unknown to anyone in the village emerge.",
+      "Following a fire, Tunç, a young gendarme dispatched to investigate, realizes these children are connected to a dark event from the past. His amateur investigation leads to child labor in the local mine and crimes erased from the village’s collective memory. As people begin to remember, unrest grows, and suppressed guilt surfaces.",
+      "Once Donar melts, the village’s false cheer vanishes. Ahmet cooperates with Tunç to reverse the unfolding chaos. As Tunç gets closer to the truth, he realizes this is not an isolated incident, but a crime silently shared by the entire village.",
+      "It’s Not Good For You is an atmospheric tale exploring forgetting as a shield, and remembering as an inevitable reckoning.",
+    ],
+    credits:
+      "Writer & Director: Okan Erünsal · Producers: Aslıhan Örün, Okan Erünsal · Kaltfilm · Script Consultant: Ümit Ünal · Project Consultant: Zeynep Atakan · Script supported by the Ministry of Culture, Turkey",
+    video: ccv("EysC6Hh7g7R"),
+    cover: "/media/works/its-not-good-for-you-work-in-progress.jpg",
+  },
+  {
+    slug: "no-other-way",
+    title: "No Other Way",
+    year: "2026",
+    kind: "Short film",
+    duration: "4.5 min",
+    logline:
+      "Late at night in Istanbul, a young woman is stranded outside a metro station as the final closure announcement rings out. She offers to split a cab with another woman her age. Then the driver starts picking up strangers along the way, “they’re heading the same way”, until the back seat becomes a pressure cooker and she sits wedged in, in numb silence.",
+    laurels: [{ label: "Official selection", items: ["Izmir International Short Film Festival 2026"] }],
+    credits:
+      "Writer & Director: Okan Erünsal · Producer: Aslıhan Örün · Kaltfilm · with Anlatı Gücü İttifakı and ÜniKuir",
+    video: ccv("H9IGdDgJL5Z"),
+    cover: "/media/works/no-other-way.jpg",
+  },
+  {
+    slug: "not-in-a-million-years",
+    title: "Not in a Million Years",
+    year: "2022",
+    kind: "Short film",
+    duration: "16 min",
+    logline:
+      "Hidayet, 51, runs a dry-cleaner’s and lives alone. When the army calls him up for a mobilization exercise, he starts wondering who will see him off. A dead bird on the neighbour’s roof leaves him wrestling with the thought of dying alone, without a grave.",
+    laurels: [
+      { label: "Finalist", items: ["Baku International Film Festival", "Vesuvio International Movie Awards"] },
+      {
+        label: "Official selection",
+        items: ["Izmir International Short Film Festival", "Istanbul International Nartugan Film Festival", "Göbeklitepe Film Days", "Taste of Anatolia"],
+      },
+    ],
+    credits: "Writer & Director: Okan Erünsal · Kaltfilm · Supported by the Turkish Ministry of Culture",
+    video: ccv("TC7WDwwwzya"),
+    cover: "/media/works/not-in-a-million-years.jpg",
+  },
+  {
+    slug: "blue-butterfly",
+    title: "Blue Butterfly",
+    year: "2019",
+    kind: "Short documentary",
+    duration: "23 min",
+    logline:
+      "Two South Korean painters set out from Turkey on an artistic quest for utopia. In Ukraine they stop, talk about art and take a break. Even on the most sacred road, they are only human: like a butterfly, their utopia lives only as long as it took to be born.",
+    laurels: [
+      { label: "Awards", items: ["Anaheim International Film Festival", "The Buddha International Film Festival", "On Art (Poland)"] },
+      {
+        label: "Finalist",
+        items: ["Turkish World Documentary Film Festival", "Firenze FilmCorti", "International Short Film Festival Pune", "Izmit International Short Film Festival"],
+      },
+      {
+        label: "Official selection",
+        items: [
+          "Oslo Short Film Festival",
+          "Guangzhou International Documentary Film Festival",
+          "Slemani International Film Festival",
+          "Lebanese Independent Film Festival",
+          "Fiorenzo Serra Film Festival",
+          "Marmaris International Short Film Festival",
+        ],
+      },
+      { label: "Market", items: ["Turkish Films Market, Cannes Film Festival"] },
+    ],
+    credits: "Director: Okan Erünsal · Kaltfilm",
+    video: ccv("2GeEYL8_uV8"),
+    cover: "/media/works/blue-butterfly.jpg",
+  },
+  {
+    slug: "my-city-my-voice-iii",
+    title: "My City My Voice III",
+    year: "2024",
+    kind: "Documentary",
+    logline: "Musicians searching for their sound in their cities; we follow their creative process.",
+    credits: "Director, Editor & Producer: Okan Erünsal",
+    video: "https://www.youtube.com/embed/ob7tOiJAyGU",
+    cover: "/media/works/my-city-my-voice-iii.jpg",
+  },
+  {
+    slug: "had",
+    title: "Had",
+    year: "2020",
+    kind: "Short film",
+    duration: "7 min",
+    logline:
+      "Ufuk and Ömer, brothers of ten and eleven, live with their parents near the border. After a TV show about fishing, Ömer wants to go fishing, but the lake lies across the border. Their father Mesut, crushed by money worries and everything that limits them, accepts an illegal job. One by one, the whole family tries to cross its limits.",
+    laurels: [{ label: "Official selection", items: ["International Uşak Short Film Festival", "Kinosmena"] }],
+    credits: "Writer & Director: Okan Erünsal · Supported by the Turkish Ministry of Culture",
+    video: ccv("7F_sVo7sNyM"),
+    cover: "/media/works/had.jpg",
+  },
+  {
+    slug: "cess",
+    title: "Cess",
+    year: "2020",
+    kind: "Short documentary",
+    duration: "6 min",
+    logline:
+      "Cesur has been a shopkeeper in Izmir’s Kemeraltı bazaar for 25 years. As he tells his story, he takes us on a walk through the colourful streets of Kemeraltı.",
+    laurels: [{ label: "Official selection", items: ["Izmir International Short Film Festival", "Istanbul International Nartugan Film Festival"] }],
+    credits: "Director: Okan Erünsal · Kaltfilm",
+    video: ccv("MQkbi45PImB"),
+    cover: "/media/works/cess-short-doc.jpg",
+  },
+  {
+    slug: "gag-bird-terror",
+    title: "GAG (Bird Terror)",
+    year: "2026",
+    kind: "AI short film",
+    duration: "3 min",
+    ai: true,
+    logline:
+      "Every time a tired man in a suit steps out of his building, a crow in the plane tree by the door poops on his head. Hats, umbrellas and seasons change; the crow does not. His shame turns into a nightmare, and he reaches for a saw. Yet everyone on the street wears the same stain, and nobody cares.",
+    body: [
+      "A deadpan black comedy written and directed by me, planned shot by shot as 3D previz in Blender, built from approved first frames, then generated, edited and mixed. Currently on its festival run; this is the teaser.",
+    ],
+    credits: "Writer & Director: Okan Erünsal",
+    video: ccv("C2jMDKi9ukk"),
+    cover: "/media/works/gag-bird-terror-ai-short-film.jpg",
+  },
+  {
+    slug: "santa-the-yes",
+    title: "Santa the Yes",
+    year: "2026",
+    kind: "AI short film",
+    duration: "90 sec",
+    ai: true,
+    logline:
+      "Santa can’t say no to any kid. So the whole neighbourhood got every wish: a chocolate waterfall, a giant teddy bear, a nugget machine, a toy car for everyone. Then the parents came home.",
+    body: [
+      "A deadpan Christmas comedy written, directed and edited by me for the CapCut #4KforSeedance25 Christmas AI Film Challenge. Every shot was blocked in Blender as 3D previz, built from an approved first frame, tested as a Seedance 2.5 draft and finished in 4K. Santa, eight kids, two parents and a pug stay the same from wides to close-ups.",
+    ],
+    credits: "Writer, Director & Editor: Okan Erünsal",
+    video: ccv("2mGKSq4I7cs"),
+    cover: "/media/works/santa-the-yes-ai-short-film.jpg",
+  },
+];
+
+export const featured = ["its-not-good-for-you", "no-other-way", "not-in-a-million-years", "blue-butterfly"];
+
+export const frames = [
+  { src: "/media/stills/its-not-good-for-you-work-in-progress-2.jpg", caption: "It’s Not Good For You · lake Donar" },
+  { src: "/media/works/had.jpg", caption: "Had" },
+  { src: "/media/stills/its-not-good-for-you-work-in-progress-3.jpg", caption: "It’s Not Good For You · location" },
+  { src: "/media/works/gag-bird-terror-ai-short-film.jpg", caption: "GAG (Bird Terror)" },
+  { src: "/media/stills/its-not-good-for-you-work-in-progress-4.jpg", caption: "It’s Not Good For You · location" },
+  { src: "/media/works/cess-short-doc.jpg", caption: "Cess" },
+];
+
+// Rakamlar sitedeki metinlerden sayıldı: festival seçki+ödül+finalist toplamı 25, bakanlık desteği 3.
+export const stats = [
+  { value: "9", label: "Films directed" },
+  { value: "25", label: "Festival selections & awards" },
+  { value: "3", label: "Ministry of Culture grants" },
+];
