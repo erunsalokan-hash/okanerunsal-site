@@ -36,12 +36,12 @@ export default function Hero({ ready }: { ready: boolean }) {
       <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-bg to-transparent" />
 
       <div className="relative z-10 flex flex-col items-center px-6 text-center">
-        <p className="blur-in mb-8 text-xs uppercase tracking-[0.3em] text-muted opacity-0">Film director · Kaltfilm</p>
+        <p className="blur-in mb-8 text-xs uppercase tracking-[0.3em] text-muted opacity-0">Filmmaker · Kaltfilm</p>
         <h1 className="name-reveal mb-6 font-display text-6xl italic leading-[0.9] tracking-tight text-text-primary opacity-0 md:text-8xl lg:text-9xl">
           {site.name}
         </h1>
         <p className="blur-in mb-4 text-base text-text-primary/80 opacity-0 md:text-lg">
-          A director telling stories about{" "}
+          A filmmaker telling stories about{" "}
           <span key={roleIndex} className="inline-block animate-role-fade-in font-display text-xl italic text-text-primary md:text-2xl">
             {site.themes[roleIndex]}
           </span>

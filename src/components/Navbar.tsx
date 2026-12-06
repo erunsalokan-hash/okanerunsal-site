@@ -53,8 +53,8 @@ export default function Navbar() {
       >
         <button onClick={() => go("#top")} aria-label="Home" className="group relative h-9 w-9 rounded-full transition-transform duration-300 hover:scale-110">
           <span className="absolute inset-0 rounded-full accent-gradient transition-transform duration-500 group-hover:rotate-180" />
-          <span className="absolute inset-[2px] flex items-center justify-center rounded-full bg-bg font-display text-[13px] italic">
-            {site.initials}
+          <span className="absolute inset-[2px] overflow-hidden rounded-full bg-bg">
+            <img src={site.avatar} alt={site.name} className="h-full w-full object-cover" />
           </span>
         </button>
 
