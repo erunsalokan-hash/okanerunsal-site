@@ -12,10 +12,10 @@ export default function SelectedWorks() {
     <section id="work" className="bg-bg py-12 md:py-16">
       <div className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-16">
         <SectionHeader
-          eyebrow="Selected Work"
-          title="Featured"
-          italic="films"
-          sub="Fiction and documentary, from a border village to a crowded night taxi."
+          eyebrow="Films · shot on camera"
+          title="Hands in the"
+          italic="mud"
+          sub="Traditional filmmaking. Real locations, real crews, real weather. From a frozen lake to a crowded night taxi."
           action={{ label: "Vimeo", href: site.socials[1].href }}
         />
         <div className="grid grid-cols-1 gap-5 md:grid-cols-12 md:gap-6">

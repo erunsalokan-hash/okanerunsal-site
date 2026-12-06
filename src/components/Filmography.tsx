@@ -1,14 +1,14 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import SectionHeader from "./SectionHeader";
-import { films } from "../data/site";
+import { featured, films } from "../data/site";
 
 export default function Filmography() {
-  const list = [...films].sort((a, b) => Number(b.year) - Number(a.year));
+  const list = films.filter((f) => !f.ai && !featured.includes(f.slug)).sort((a, b) => Number(b.year) - Number(a.year));
   return (
-    <section className="bg-bg py-16 md:py-24">
+    <section className="bg-bg pb-16 pt-8 md:pb-24 md:pt-10">
       <div className="mx-auto max-w-[1200px] px-6 md:px-10 lg:px-16">
-        <SectionHeader eyebrow="Filmography" title="Every" italic="film" sub="Fiction, documentary and AI films, newest first." />
+        <SectionHeader eyebrow="Also on camera" title="More" italic="films" sub="Short films and documentaries, newest first." />
         <div className="flex flex-col gap-4">
           {list.map((f, i) => (
             <motion.div

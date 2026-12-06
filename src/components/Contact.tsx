@@ -32,10 +32,13 @@ export default function Contact() {
         </div>
 
         <div className="mx-auto flex max-w-[1200px] flex-col items-center px-6 py-16 text-center md:py-24">
-          <p className="mb-4 text-xs uppercase tracking-[0.3em] text-muted">Get in touch</p>
-          <h2 className="mb-10 max-w-2xl text-4xl font-light tracking-tight md:text-6xl">
-            Have a story to <span className="font-display italic">tell?</span>
+          <p className="mb-4 text-xs uppercase tracking-[0.3em] text-muted">Let’s talk</p>
+          <h2 className="mb-6 max-w-3xl text-4xl font-light tracking-tight md:text-6xl">
+            A project on your <span className="font-display italic">mind?</span>
           </h2>
+          <p className="mb-10 max-w-md text-sm text-muted md:text-base">
+            Or a new way of looking at something? If it gets your heart racing, I’d love to hear about it.
+          </p>
           <a href={`mailto:${site.email}`} className="group relative inline-flex rounded-full text-sm transition-transform duration-300 hover:scale-105 md:text-base">
             <GradientRing />
             <span className="relative flex items-center gap-2 rounded-full border-2 border-stroke bg-bg px-8 py-4 transition-colors group-hover:border-transparent">

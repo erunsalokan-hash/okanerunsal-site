@@ -201,10 +201,3 @@ export const frames = [
   { src: "/media/stills/its-not-good-for-you-work-in-progress-4.jpg", caption: "It’s Not Good For You · location" },
   { src: "/media/works/cess-short-doc.jpg", caption: "Cess" },
 ];
-
-// Rakamlar sitedeki metinlerden sayıldı: festival seçki+ödül+finalist toplamı 25, bakanlık desteği 3.
-export const stats = [
-  { value: "9", label: "Films directed" },
-  { value: "25", label: "Festival selections & awards" },
-  { value: "3", label: "Ministry of Culture grants" },
-];

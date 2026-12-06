@@ -2,8 +2,8 @@ import Hero from "../components/Hero";
 import SelectedWorks from "../components/SelectedWorks";
 import About from "../components/About";
 import Filmography from "../components/Filmography";
+import AiWorks from "../components/AiWorks";
 import Frames from "../components/Frames";
-import Stats from "../components/Stats";
 import Contact from "../components/Contact";
 
 export default function Index({ ready }: { ready: boolean }) {
@@ -11,10 +11,10 @@ export default function Index({ ready }: { ready: boolean }) {
     <main>
       <Hero ready={ready} />
       <SelectedWorks />
-      <About />
       <Filmography />
+      <AiWorks />
+      <About />
       <Frames />
-      <Stats />
       <Contact />
     </main>
   );
