@@ -7,7 +7,7 @@ export const site = {
   heroVideo: "/media/video/hero.mp4",
   heroPoster: "/media/works/no-other-way.jpg",
   portrait: "/media/okan-erunsal.jpg",
-  roles: ["director", "writer", "producer", "AI filmmaker"],
+  themes: ["memory", "borders", "loneliness", "belonging", "utopia", "silence", "the absurd"],
   socials: [
     { label: "Instagram", href: "https://instagram.com/okanerunsal" },
     { label: "Vimeo", href: "https://vimeo.com/okanerunsal" },

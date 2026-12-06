@@ -13,12 +13,12 @@ export default function Contact() {
     };
   }, []);
 
-  const text = Array(10).fill("STORIES WORTH REMEMBERING • ").join("");
+  const text = Array(10).fill("STORY FIRST • ").join("");
 
   return (
     <footer id="contact" className="relative overflow-hidden bg-bg pb-8 pt-16 md:pb-12 md:pt-20">
       <div className="absolute inset-0 overflow-hidden">
-        <BgVideo src={site.heroVideo} poster={site.heroPoster} className="scale-y-[-1]" />
+        <BgVideo src={site.heroVideo} poster={site.heroPoster} />
         <div className="absolute inset-0 bg-black/60" />
         <div className="absolute left-0 right-0 top-0 h-40 bg-gradient-to-b from-bg to-transparent" />
       </div>

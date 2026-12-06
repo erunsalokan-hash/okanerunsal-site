@@ -29,7 +29,7 @@ export default function About() {
             <span className="text-xs uppercase tracking-[0.3em] text-muted">About</span>
           </div>
           <h2 className="mb-8 text-4xl font-light tracking-tight md:text-5xl lg:text-6xl">
-            Memory, conscience, <span className="font-display italic">amnesia</span>
+            Story, <span className="font-display italic">first</span>
           </h2>
           <div className="space-y-5 text-sm leading-relaxed text-muted md:text-base">
             {site.bio.map((p, i) => (

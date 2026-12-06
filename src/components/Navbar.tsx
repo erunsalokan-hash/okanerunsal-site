@@ -27,7 +27,7 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!onHome) return setActive("#work");
-    const ids = ["#top", "#work", "#ai", "#about"];
+    const ids = ["#top", "#work", "#ai", "#about", "#contact"];
     const obs = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive("#" + e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" }

@@ -2,8 +2,6 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { films } from "../data/site";
 
-const STEPS = ["Script", "3D previz in Blender", "Approved first frames", "Generation", "Edit & mix"];
-
 export default function AiWorks() {
   const items = films.filter((f) => f.ai);
   return (
@@ -29,16 +27,8 @@ export default function AiWorks() {
             Same director, <span className="font-display italic">no camera</span>
           </h2>
           <p className="mt-6 max-w-lg text-sm text-muted md:text-base">
-            No set, no crew, no lens. The same eye for blocking, framing and timing, built shot by shot like a real production.
+            No set, no crew, no lens. Same instinct for character, rhythm and a good punchline.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-            {STEPS.map((s, i) => (
-              <span key={s} className="flex items-center gap-2">
-                <span className="rounded-full border border-stroke bg-surface/50 px-3 py-1.5 text-xs text-text-primary/80">{s}</span>
-                {i < STEPS.length - 1 && <span className="text-muted">→</span>}
-              </span>
-            ))}
-          </div>
         </motion.div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

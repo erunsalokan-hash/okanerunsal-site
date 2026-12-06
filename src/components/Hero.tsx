@@ -10,7 +10,7 @@ export default function Hero({ ready }: { ready: boolean }) {
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
-    const t = setInterval(() => setRoleIndex((i) => (i + 1) % site.roles.length), 2000);
+    const t = setInterval(() => setRoleIndex((i) => (i + 1) % site.themes.length), 2000);
     return () => clearInterval(t);
   }, []);
 
@@ -41,14 +41,14 @@ export default function Hero({ ready }: { ready: boolean }) {
           {site.name}
         </h1>
         <p className="blur-in mb-4 text-base text-text-primary/80 opacity-0 md:text-lg">
-          A{/^[aeiou]/i.test(site.roles[roleIndex]) ? "n" : ""}{" "}
-          <span key={roleIndex} className="inline-block animate-role-fade-in font-display italic text-text-primary">
-            {site.roles[roleIndex]}
-          </span>{" "}
-          telling stories of memory and conscience.
+          A director telling stories about{" "}
+          <span key={roleIndex} className="inline-block animate-role-fade-in font-display text-xl italic text-text-primary md:text-2xl">
+            {site.themes[roleIndex]}
+          </span>
+          .
         </p>
         <p className="blur-in mb-12 max-w-md text-sm text-muted opacity-0 md:text-base">
-          Short films, documentaries and a first feature in development, blending social impact with aesthetic depth.
+          Fiction, documentary and AI films. Different tools, one obsession: the story.
         </p>
         <div className="blur-in inline-flex gap-4 opacity-0">
           <button

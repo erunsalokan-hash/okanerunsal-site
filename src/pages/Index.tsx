@@ -3,6 +3,7 @@ import SelectedWorks from "../components/SelectedWorks";
 import About from "../components/About";
 import Filmography from "../components/Filmography";
 import AiWorks from "../components/AiWorks";
+import StoryFirst from "../components/StoryFirst";
 import Frames from "../components/Frames";
 import Contact from "../components/Contact";
 
@@ -12,6 +13,7 @@ export default function Index({ ready }: { ready: boolean }) {
       <Hero ready={ready} />
       <SelectedWorks />
       <Filmography />
+      <StoryFirst />
       <AiWorks />
       <About />
       <Frames />

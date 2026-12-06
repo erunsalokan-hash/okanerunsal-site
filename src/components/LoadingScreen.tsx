@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-const WORDS = ["Write", "Direct", "Remember"];
+const WORDS = ["Write", "Direct", "Tell"];
 const DURATION = 2700;
 
 export default function LoadingScreen({ onComplete }: { onComplete: () => void }) {
