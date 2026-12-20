@@ -235,6 +235,7 @@ export const frames = [
 ];
 
 // Danışmanlık seansları. Fiyatlar Upwork'teki consultation ile aynı (30 dk $40, 60 dk $80).
+// payUrl: Payoneer odeme linkleri, 20 Aralik 2027'ye kadar gecerli; sonra Payoneer'de yenile.
 // bookingUrl doluysa (ör. Cal.com linki) "Book" butonları oraya gider; boşsa hazır doldurulmuş e-posta açar.
 export const consult = {
   bookingUrl: "",
@@ -246,11 +247,13 @@ export const consult = {
       length: "30 min",
       price: "$40",
       name: "Quick fix",
+      payUrl: "https://link.payoneer.com/Token?t=328A933C7C124119942A4705C464ACEC&src=pl",
       text: "One clear problem: a shot that won’t behave, a character that keeps changing, which model to use, or a prompt that needs fixing.",
     },
     {
       length: "60 min",
       name: "Deep dive",
+      payUrl: "https://link.payoneer.com/Token?t=8DCFAC130C394FA598A91606BE050562&src=pl",
       price: "$80",
       text: "A whole film or workflow: shot list and previz before generating, consistency across shots, voice and lip-sync, edit and sound, or how your team should start using AI.",
     },
@@ -279,7 +282,7 @@ export const consult = {
   ],
   steps: [
     "Pick a session and tell me about your project.",
-    "I reply within a day with time options and a secure payment link (card or bank transfer).",
+    "I reply within a day with time options. Once we agree, you pay through the secure Payoneer link (card or bank transfer).",
     "We meet on Google Meet or Zoom and work on a shared screen.",
     "Within a day you get a written summary and a project plan with next steps.",
   ],

@@ -76,8 +76,13 @@ export default function Consult({ full = false }: { full?: boolean }) {
                 </div>
                 <p className="mt-1 text-sm text-muted">{s.length} · video call</p>
                 <p className="mt-6 flex-1 text-sm leading-relaxed text-text-primary/80 md:text-base">{s.text}</p>
-                <div className="mt-8">
+                <div className="mt-8 flex flex-wrap items-center gap-5">
                   <BookButton length={s.length} />
+                  {s.payUrl && (
+                    <a href={s.payUrl} target="_blank" rel="noreferrer" className="text-sm text-muted transition-colors hover:text-text-primary">
+                      Time agreed? Pay {s.price} ↗
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>
