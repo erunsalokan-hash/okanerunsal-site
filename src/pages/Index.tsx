@@ -6,6 +6,7 @@ import AiWorks from "../components/AiWorks";
 import StoryFirst from "../components/StoryFirst";
 import Frames from "../components/Frames";
 import Contact from "../components/Contact";
+import Consult from "../components/Consult";
 
 export default function Index({ ready }: { ready: boolean }) {
   return (
@@ -15,6 +16,7 @@ export default function Index({ ready }: { ready: boolean }) {
       <Filmography />
       <StoryFirst />
       <AiWorks />
+      <Consult />
       <About />
       <Frames />
       <Contact />

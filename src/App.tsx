@@ -5,6 +5,8 @@ import LoadingScreen from "./components/LoadingScreen";
 import Navbar from "./components/Navbar";
 import Index from "./pages/Index";
 import FilmPage from "./pages/FilmPage";
+import ConsultPage from "./pages/ConsultPage";
+import { usePageMeta } from "./lib/meta";
 import { startSmoothScroll, scrollToTarget } from "./lib/smooth";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -23,6 +25,7 @@ function Page({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   const location = useLocation();
+  usePageMeta(location.pathname);
   const [isLoading, setIsLoading] = useState(location.pathname === "/");
 
   useEffect(() => {
@@ -43,6 +46,7 @@ export default function App() {
       >
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Page><Index ready={!isLoading} /></Page>} />
+          <Route path="/consultation" element={<Page><ConsultPage /></Page>} />
           <Route path="/work/:slug" element={<Page><FilmPage /></Page>} />
           <Route path="*" element={<Page><Index ready={!isLoading} /></Page>} />
         </Routes>

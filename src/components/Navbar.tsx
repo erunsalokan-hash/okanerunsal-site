@@ -8,6 +8,7 @@ const LINKS = [
   { label: "Home", target: "#top" },
   { label: "Films", target: "#work" },
   { label: "AI", target: "#ai" },
+  { label: "Consult", target: "#consult" },
   { label: "About", target: "#about" },
 ];
 
@@ -26,8 +27,9 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (location.pathname === "/consultation") return setActive("#consult");
     if (!onHome) return setActive("#work");
-    const ids = ["#top", "#work", "#ai", "#about", "#contact"];
+    const ids = ["#top", "#work", "#ai", "#consult", "#about", "#contact"];
     const obs = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive("#" + e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" }
@@ -40,6 +42,7 @@ export default function Navbar() {
   }, [onHome, location.key]);
 
   const go = (target: string) => {
+    if (target === "#consult" && !onHome) return navigate("/consultation");
     if (onHome) scrollToTarget(target === "#top" ? 0 : target);
     else navigate("/", { state: { scrollTo: target === "#top" ? 0 : target } });
   };
@@ -64,7 +67,7 @@ export default function Navbar() {
           <button
             key={l.label}
             onClick={() => go(l.target)}
-            className={`rounded-full px-3 py-1.5 text-xs transition-colors sm:px-4 sm:py-2 sm:text-sm ${
+            className={`${l.label === "Home" ? "hidden sm:block " : ""}whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs transition-colors sm:px-4 sm:py-2 sm:text-sm ${
               active === l.target ? "bg-stroke/50 text-text-primary" : "text-muted hover:bg-stroke/50 hover:text-text-primary"
             }`}
           >
@@ -76,7 +79,7 @@ export default function Navbar() {
 
         <button onClick={() => go("#contact")} className="group relative rounded-full text-xs sm:text-sm">
           <GradientRing />
-          <span className="relative flex items-center gap-1 rounded-full bg-surface px-3 py-1.5 backdrop-blur-md sm:px-4 sm:py-2">
+          <span className="relative flex items-center gap-1 whitespace-nowrap rounded-full bg-surface px-3 py-1.5 backdrop-blur-md sm:px-4 sm:py-2">
             Say hi <span aria-hidden>↗</span>
           </span>
         </button>

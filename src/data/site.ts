@@ -233,3 +233,76 @@ export const frames = [
   { src: "/media/stills/its-not-good-for-you-work-in-progress-4.jpg", caption: "It’s Not Good For You · location" },
   { src: "/media/works/cess-short-doc.jpg", caption: "Cess" },
 ];
+
+// Danışmanlık seansları. Fiyatlar Upwork'teki consultation ile aynı (30 dk $40, 60 dk $80).
+// bookingUrl doluysa (ör. Cal.com linki) "Book" butonları oraya gider; boşsa hazır doldurulmuş e-posta açar.
+export const consult = {
+  bookingUrl: "",
+  title: "AI filmmaking & AI adoption consultation",
+  intro:
+    "One-on-one video calls for filmmakers, brands, agencies and creative teams. Bring a script, a scene, a failed generation or a whole production plan. We work on it together on a screen share.",
+  sessions: [
+    {
+      length: "30 min",
+      price: "$40",
+      name: "Quick fix",
+      text: "One clear problem: a shot that won’t behave, a character that keeps changing, which model to use, or a prompt that needs fixing.",
+    },
+    {
+      length: "60 min",
+      name: "Deep dive",
+      price: "$80",
+      text: "A whole film or workflow: shot list and previz before generating, consistency across shots, voice and lip-sync, edit and sound, or how your team should start using AI.",
+    },
+  ],
+  topics: [
+    {
+      title: "AI filmmaking",
+      items: [
+        "Choosing the right model for each shot (Seedance, Kling, Veo, Higgsfield, Midjourney, Seedream)",
+        "Keeping characters, outfits and locations consistent across shots",
+        "Prompts that control camera, lens and light",
+        "Shot list and 3D previz before generating anything",
+        "Product and logo accuracy",
+        "Lip-sync, voice, editing and sound for a finished film",
+      ],
+    },
+    {
+      title: "AI adoption",
+      items: [
+        "Where AI fits in your production and where it doesn’t",
+        "Which tools to start with and what they really cost",
+        "A step-by-step workflow your team can repeat",
+        "Keeping a director’s eye on quality, story and taste",
+      ],
+    },
+  ],
+  steps: [
+    "Pick a session and tell me about your project.",
+    "I reply within a day with time options and a secure payment link (card or bank transfer).",
+    "We meet on Google Meet or Zoom and work on a shared screen.",
+    "Within a day you get a written summary and a project plan with next steps.",
+  ],
+  faq: [
+    {
+      q: "Who is this for?",
+      a: "Filmmakers, brands, agencies and creative teams who want to make AI video that looks like cinema, or want to bring AI into how they produce.",
+    },
+    {
+      q: "Do I need AI experience?",
+      a: "No. Beginners get a clear starting plan; experienced users get help with the hard parts like consistency, camera control and finishing.",
+    },
+    {
+      q: "What do I get after the call?",
+      a: "A written meeting summary and a project plan with next steps, within one day.",
+    },
+    {
+      q: "Can you also make the film for me?",
+      a: "Yes. If you want me to direct or produce it after the call, I’ll send a separate quote.",
+    },
+    {
+      q: "Which languages and time zone?",
+      a: "English or Turkish. I’m based in Istanbul (UTC+3) and work with clients worldwide.",
+    },
+  ],
+};
