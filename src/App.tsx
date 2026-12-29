@@ -6,6 +6,9 @@ import Navbar from "./components/Navbar";
 import Index from "./pages/Index";
 import FilmPage from "./pages/FilmPage";
 import ConsultPage from "./pages/ConsultPage";
+import BlogPage from "./pages/BlogPage";
+import PostPage from "./pages/PostPage";
+import { posts } from "./data/blog";
 import { usePageMeta } from "./lib/meta";
 import { startSmoothScroll, scrollToTarget } from "./lib/smooth";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -47,6 +50,8 @@ export default function App() {
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Page><Index ready={!isLoading} /></Page>} />
           <Route path="/consultation" element={<Page><ConsultPage /></Page>} />
+          {posts.length > 0 && <Route path="/blog" element={<Page><BlogPage /></Page>} />}
+          <Route path="/blog/:slug" element={<Page><PostPage /></Page>} />
           <Route path="/work/:slug" element={<Page><FilmPage /></Page>} />
           <Route path="*" element={<Page><Index ready={!isLoading} /></Page>} />
         </Routes>

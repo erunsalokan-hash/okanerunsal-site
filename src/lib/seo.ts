@@ -1,6 +1,7 @@
 // Her sayfanın başlığı, açıklaması, yapısal verisi (JSON-LD) ve arama motorları için düz metni.
 // Hem tarayıcıda (sayfa değişince başlık) hem build'de (statik HTML) kullanılır.
 import { consult, films, site } from "../data/site";
+import { affiliate, posts, type Post } from "../data/blog";
 
 export const BASE = "https://okanerunsal.com";
 
@@ -11,6 +12,7 @@ export type PageMeta = {
   image: string;
   jsonLd: object[];
   body: string; // JavaScript çalıştırmayan tarayıcılar için düz HTML
+  article?: { published: string };
 };
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -36,7 +38,7 @@ const person = {
 const filmLinks = () =>
   `<ul>${films.map((f) => `<li><a href="/work/${f.slug}/">${esc(f.title)}</a> (${f.year}), ${esc(f.kind)}</li>`).join("")}</ul>`;
 
-const nav = `<p><a href="/">Home</a> · <a href="/consultation/">AI consultation</a> · <a href="mailto:${site.email}">${site.email}</a></p>`;
+const nav = `<p><a href="/">Home</a> · ${posts.length ? `<a href="/blog/">Blog</a> · ` : ""}<a href="/consultation/">AI consultation</a> · <a href="mailto:${site.email}">${site.email}</a></p>`;
 
 function home(): PageMeta {
   return {
@@ -143,8 +145,52 @@ function consultation(): PageMeta {
   };
 }
 
+function blockHtml(b: Post["blocks"][number]): string {
+  if ("h" in b) return `<h2>${esc(b.h)}</h2>`;
+  if ("p" in b) return `<p>${esc(b.p)}</p>`;
+  if ("ul" in b) return `<ul>${b.ul.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+  if ("ol" in b) return `<ol>${b.ol.map((i) => `<li>${esc(i)}</li>`).join("")}</ol>`;
+  return `<figure><img src="${b.img.src}" alt="${esc(b.img.alt)}">${b.img.caption ? `<figcaption>${esc(b.img.caption)}</figcaption>` : ""}</figure>`;
+}
+
+function blog(): PageMeta {
+  return {
+    path: "/blog/",
+    title: `Blog | ${site.name}, AI filmmaking notes`,
+    description: "Notes on making films with AI by filmmaker Okan Erünsal: previz, prompts, what failed and how to keep it honest.",
+    image: abs("/media/works/no-other-way.jpg"),
+    jsonLd: [{ "@context": "https://schema.org", "@type": "Blog", name: `${site.name} blog`, url: `${BASE}/blog/`, author: person }],
+    body: `<h1>Blog</h1><ul>${posts.map((p) => `<li><a href="/blog/${p.slug}/">${esc(p.title)}</a>: ${esc(p.summary)}</li>`).join("")}</ul>${nav}`,
+  };
+}
+
+function article(p: Post): PageMeta {
+  const url = `${BASE}/blog/${p.slug}/`;
+  const image = abs(p.cover ?? "/media/works/no-other-way.jpg");
+  return {
+    path: `/blog/${p.slug}/`,
+    title: `${p.title} | ${site.name}`,
+    description: p.description,
+    image,
+    article: { published: p.date },
+    jsonLd: [
+      { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description, abstract: p.summary, datePublished: p.date, dateModified: p.date, inLanguage: "en", url, mainEntityOfPage: url, image, author: person, publisher: person },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: site.name, item: BASE + "/" },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${BASE}/blog/` },
+          { "@type": "ListItem", position: 3, name: p.title, item: url },
+        ],
+      },
+    ],
+    body: `<article><h1>${esc(p.title)}</h1><p>By <a href="/">${site.name}</a>, <time datetime="${p.date}">${p.date}</time></p><p>${esc(p.summary)}</p>${p.blocks.map(blockHtml).join("")}<p><a href="${affiliate.href}" rel="sponsored">Runway</a>: 25% off with my code ${affiliate.code}. I earn a commission if you subscribe.</p></article><ul>${posts.filter((x) => x.slug !== p.slug).map((x) => `<li><a href="/blog/${x.slug}/">${esc(x.title)}</a></li>`).join("")}</ul>${nav}`,
+  };
+}
+
 export function allPages(): PageMeta[] {
-  return [home(), consultation(), ...films.map(film)];
+  return [home(), consultation(), ...films.map(film), ...(posts.length ? [blog(), ...posts.map(article)] : [])];
 }
 
 export function metaFor(pathname: string): PageMeta {

@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import GradientRing from "./GradientRing";
 import { scrollToTarget } from "../lib/smooth";
 import { site } from "../data/site";
+import { posts } from "../data/blog";
 
 const LINKS = [
   { label: "Home", target: "#top" },
@@ -10,6 +11,7 @@ const LINKS = [
   { label: "AI", target: "#ai" },
   { label: "Consult", target: "#consult" },
   { label: "About", target: "#about" },
+  ...(posts.length ? [{ label: "Blog", target: "/blog" }] : []),
 ];
 
 export default function Navbar() {
@@ -28,6 +30,7 @@ export default function Navbar() {
 
   useEffect(() => {
     if (location.pathname === "/consultation") return setActive("#consult");
+    if (location.pathname.startsWith("/blog")) return setActive("/blog");
     if (!onHome) return setActive("#work");
     const ids = ["#top", "#work", "#ai", "#consult", "#about", "#contact"];
     const obs = new IntersectionObserver(
@@ -42,6 +45,7 @@ export default function Navbar() {
   }, [onHome, location.key]);
 
   const go = (target: string) => {
+    if (target === "/blog") return navigate("/blog");
     if (target === "#consult" && !onHome) return navigate("/consultation");
     if (onHome) scrollToTarget(target === "#top" ? 0 : target);
     else navigate("/", { state: { scrollTo: target === "#top" ? 0 : target } });
@@ -67,7 +71,7 @@ export default function Navbar() {
           <button
             key={l.label}
             onClick={() => go(l.target)}
-            className={`${l.label === "Home" ? "hidden sm:block " : ""}whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs transition-colors sm:px-4 sm:py-2 sm:text-sm ${
+            className={`${l.label === "Home" ? "hidden sm:block " : ""}whitespace-nowrap rounded-full px-2 py-1.5 text-xs transition-colors sm:px-4 sm:py-2 sm:text-sm ${
               active === l.target ? "bg-stroke/50 text-text-primary" : "text-muted hover:bg-stroke/50 hover:text-text-primary"
             }`}
           >

@@ -5,14 +5,15 @@ import { build } from "esbuild";
 
 // seo.ts ve site.ts TypeScript; esbuild ile tek dosyaya çevirip içe aktarıyoruz.
 await build({
-  stdin: { contents: `export * from "./src/lib/seo.ts"; export { consult, films, site } from "./src/data/site.ts";`, resolveDir: ".", loader: "ts" },
+  stdin: { contents: `export * from "./src/lib/seo.ts"; export { consult, films, site } from "./src/data/site.ts"; export { posts } from "./src/data/blog/index.ts";`, resolveDir: ".", loader: "ts" },
   bundle: true,
   format: "esm",
   platform: "node",
   outfile: ".seo-tmp.mjs",
   logLevel: "error",
+  define: { "import.meta.env.DEV": "false" },
 });
-const { allPages, BASE, consult, films, site } = await import(`./.seo-tmp.mjs?${Date.now()}`);
+const { allPages, BASE, consult, films, posts, site } = await import(`./.seo-tmp.mjs?${Date.now()}`);
 rmSync(".seo-tmp.mjs");
 
 const template = readFileSync("dist/index.html", "utf8");
@@ -21,7 +22,10 @@ const attr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</
 function render(m) {
   const url = BASE + m.path;
   const ld = m.jsonLd.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n    ");
-  return template
+  const html = m.article
+    ? template.replace('content="website"', 'content="article"').replace("<!--seo-jsonld-->", `<meta property="article:published_time" content="${m.article.published}" />\n    <!--seo-jsonld-->`)
+    : template;
+  return html
     .replace(/<title>[^<]*<\/title>/, `<title>${attr(m.title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*"/, `$1${attr(m.description)}"`)
     .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${url}"`)
@@ -70,6 +74,10 @@ ${site.bio.join("\n\n")}
     .map((s) => `${s.name}, ${s.length}, ${s.price}.`)
     .join(" ")} Contact: ${site.email}
 
+## Blog
+
+${posts.map((p) => `- [${p.title}](${BASE}/blog/${p.slug}/): ${p.summary}`).join("\n")}
+
 ## Films
 
 ${films.map((f) => `- [${f.title}](${BASE}/work/${f.slug}/): ${f.kind}, ${f.year}. ${f.logline}`).join("\n")}
@@ -78,6 +86,13 @@ ${films.map((f) => `- [${f.title}](${BASE}/work/${f.slug}/): ${f.kind}, ${f.year
 
 ${site.socials.map((s) => `- [${s.label}](${s.href})`).join("\n")}
 `
+);
+
+writeFileSync(
+  "dist/feed.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${attr(site.name)} blog</title><link>${BASE}/blog/</link><description>Notes on making films with AI.</description><language>en</language>${posts
+    .map((p) => `<item><title>${attr(p.title)}</title><link>${BASE}/blog/${p.slug}/</link><guid>${BASE}/blog/${p.slug}/</guid><pubDate>${new Date(p.date + "T00:00:00Z").toUTCString()}</pubDate><description>${attr(p.summary)}</description></item>`)
+    .join("")}</channel></rss>\n`
 );
 
 console.log(`seo pages: ${pages.length}, sitemap, robots.txt, llms.txt`);
