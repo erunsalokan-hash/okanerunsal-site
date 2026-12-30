@@ -1,9 +1,12 @@
+export type Img = { src: string; alt: string; caption?: string };
+
 export type Block =
   | { h: string }
   | { p: string }
   | { ul: string[] }
   | { ol: string[] }
-  | { img: { src: string; alt: string; caption?: string } };
+  | { img: Img }
+  | { pair: [Img, Img] };
 
 export type Post = {
   slug: string;

@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import Contact from "../components/Contact";
-import { affiliate, isDraft, posts, type Block } from "../data/blog";
+import { affiliate, isDraft, posts, type Block, type Img } from "../data/blog";
 import { formatDate } from "./BlogPage";
 
 const text = "text-base leading-[1.8] text-text-primary/80 md:text-lg";
@@ -10,10 +10,20 @@ function Render({ b }: { b: Block }) {
   if ("p" in b) return <p className={text}>{b.p}</p>;
   if ("ul" in b) return <ul className={`${text} list-disc space-y-2 pl-5`}>{b.ul.map((i) => <li key={i}>{i}</li>)}</ul>;
   if ("ol" in b) return <ol className={`${text} list-decimal space-y-2 pl-5`}>{b.ol.map((i) => <li key={i}>{i}</li>)}</ol>;
+  if ("pair" in b)
+    return (
+      <div className="!my-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:-mx-32">
+        {b.pair.map((i) => <Figure key={i.src} i={i} />)}
+      </div>
+    );
+  return <div className="!my-10"><Figure i={b.img} /></div>;
+}
+
+function Figure({ i }: { i: Img }) {
   return (
     <figure>
-      <img src={b.img.src} alt={b.img.alt} loading="lazy" className="w-full rounded-2xl" />
-      {b.img.caption && <figcaption className="mt-3 text-sm text-muted">{b.img.caption}</figcaption>}
+      <img src={i.src} alt={i.alt} loading="lazy" className="w-full rounded-2xl" />
+      {i.caption && <figcaption className="mt-3 text-sm text-muted">{i.caption}</figcaption>}
     </figure>
   );
 }

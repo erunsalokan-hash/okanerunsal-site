@@ -150,7 +150,9 @@ function blockHtml(b: Post["blocks"][number]): string {
   if ("p" in b) return `<p>${esc(b.p)}</p>`;
   if ("ul" in b) return `<ul>${b.ul.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
   if ("ol" in b) return `<ol>${b.ol.map((i) => `<li>${esc(i)}</li>`).join("")}</ol>`;
-  return `<figure><img src="${b.img.src}" alt="${esc(b.img.alt)}">${b.img.caption ? `<figcaption>${esc(b.img.caption)}</figcaption>` : ""}</figure>`;
+  const fig = (i: { src: string; alt: string; caption?: string }) =>
+    `<figure><img src="${i.src}" alt="${esc(i.alt)}">${i.caption ? `<figcaption>${esc(i.caption)}</figcaption>` : ""}</figure>`;
+  return "pair" in b ? b.pair.map(fig).join("") : fig(b.img);
 }
 
 function blog(): PageMeta {

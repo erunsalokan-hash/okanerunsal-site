@@ -6,7 +6,7 @@ import type { Post } from "./types";
 // yayın paketine ve sitemap'e girmez.
 export const posts: Post[] = import.meta.env.DEV ? [...published, ...drafts] : published;
 export const isDraft = (slug: string) => (import.meta.env.DEV ? drafts.some((d) => d.slug === slug) : false);
-export type { Post, Block } from "./types";
+export type { Post, Block, Img } from "./types";
 
 export const affiliate = {
   href: "https://runwayml.com",
