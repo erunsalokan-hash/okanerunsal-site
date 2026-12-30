@@ -37,7 +37,7 @@ export default function PostPage() {
         </div>
         <aside className="mt-16 rounded-2xl border border-stroke bg-surface p-6 text-sm leading-relaxed text-muted">
           <a href={affiliate.href} target="_blank" rel="sponsored noreferrer" className="text-text-primary underline underline-offset-4">Runway</a>
-          : 25% off with my code <strong className="text-text-primary">{affiliate.code}</strong>. I earn a commission if you subscribe. The tests above were not run on Runway.
+          : 25% off with my code <strong className="text-text-primary">{affiliate.code}</strong>. I earn a commission if you subscribe.
         </aside>
         {posts.filter((p) => p.slug !== post.slug).map((p) => (
           <Link key={p.slug} to={`/blog/${p.slug}`} className="group mt-10 block">
