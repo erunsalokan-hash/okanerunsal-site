@@ -56,7 +56,7 @@ const catalogChunks = Array.from({ length: 12 }, (_, i) => process.env[`AI_PORTF
 const catalogText = catalogChunks || process.env.AI_PORTFOLIO_CATALOG_JSON || "[]";
 const portfolioCatalog = JSON.parse(catalogText);
 if (!Array.isArray(portfolioCatalog)) throw new Error('AI_PORTFOLIO_CATALOG_JSON must be a JSON array');
-writeFileSync("dist/ai-portfolio/catalog.json", JSON.stringify(portfolioCatalog));
+writeFileSync("dist/ai-portfolio/catalog.json", JSON.stringify(portfolioCatalog.filter(w=>w?.id!=="introduction").map(w=>w?.id==="jail-scene"?{...w,title:"AI Hybrid Feature Film",category:"Hybrid Film"}:w)));
 // Bilinmeyen adresler: ana sayfa içeriği ama dizine girmesin.
 writeFileSync("dist/404.html", render(pages[0]).replace('content="index, follow, max-image-preview:large"', 'content="noindex"'));
 
