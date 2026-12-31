@@ -25,7 +25,7 @@ export default function AiPortfolioPage({ initialItems }: {initialItems?: Portfo
   useEffect(() => {
     if (initialItems) return;
     const controller = new AbortController();
-    fetch('/ai-portfolio/catalog.json', { signal: controller.signal, credentials: 'same-origin' })
+    fetch('/ai-portfolio/catalog.json', { signal: controller.signal, credentials: 'same-origin', cache: 'no-store' })
       .then(r => r.ok ? r.json() : [])
       .then((extra: PortfolioWork[]) => { if (Array.isArray(extra)) { const approved = extra.filter(w=>w && w.id && w.title && w.video?.startsWith('https://www.youtube-nocookie.com/embed/')); setWorks([portfolioWorks[0], ...approved, portfolioWorks[1]]); } })
       .catch(() => {});
