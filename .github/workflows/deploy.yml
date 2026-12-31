@@ -25,6 +25,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          AI_PORTFOLIO_CATALOG_JSON: ${{ secrets.AI_PORTFOLIO_CATALOG_JSON }}
+          AI_PORTFOLIO_CATALOG_01: ${{ secrets.AI_PORTFOLIO_CATALOG_01 }}
+          AI_PORTFOLIO_CATALOG_02: ${{ secrets.AI_PORTFOLIO_CATALOG_02 }}
+          AI_PORTFOLIO_CATALOG_03: ${{ secrets.AI_PORTFOLIO_CATALOG_03 }}
+          AI_PORTFOLIO_CATALOG_04: ${{ secrets.AI_PORTFOLIO_CATALOG_04 }}
+          AI_PORTFOLIO_CATALOG_05: ${{ secrets.AI_PORTFOLIO_CATALOG_05 }}
+          AI_PORTFOLIO_CATALOG_06: ${{ secrets.AI_PORTFOLIO_CATALOG_06 }}
+          AI_PORTFOLIO_CATALOG_07: ${{ secrets.AI_PORTFOLIO_CATALOG_07 }}
+          AI_PORTFOLIO_CATALOG_08: ${{ secrets.AI_PORTFOLIO_CATALOG_08 }}
+          AI_PORTFOLIO_CATALOG_09: ${{ secrets.AI_PORTFOLIO_CATALOG_09 }}
+          AI_PORTFOLIO_CATALOG_10: ${{ secrets.AI_PORTFOLIO_CATALOG_10 }}
+          AI_PORTFOLIO_CATALOG_11: ${{ secrets.AI_PORTFOLIO_CATALOG_11 }}
+          AI_PORTFOLIO_CATALOG_12: ${{ secrets.AI_PORTFOLIO_CATALOG_12 }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

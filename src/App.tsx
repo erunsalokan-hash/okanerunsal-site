@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import LoadingScreen from "./components/LoadingScreen";
@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import FilmPage from "./pages/FilmPage";
 import ConsultPage from "./pages/ConsultPage";
 import BlogPage from "./pages/BlogPage";
+const AiPortfolioPage = lazy(() => import("./pages/AiPortfolioPage"));
 import PostPage from "./pages/PostPage";
 import { posts } from "./data/blog";
 import { usePageMeta } from "./lib/meta";
@@ -29,6 +30,7 @@ function Page({ children }: { children: React.ReactNode }) {
 export default function App() {
   const location = useLocation();
   usePageMeta(location.pathname);
+  const isPortfolio = location.pathname.replace(/\/$/, "") === "/ai-portfolio";
   const [isLoading, setIsLoading] = useState(location.pathname === "/");
 
   useEffect(() => {
@@ -38,7 +40,7 @@ export default function App() {
   return (
     <>
       <AnimatePresence>{isLoading && <LoadingScreen key="loader" onComplete={() => setIsLoading(false)} />}</AnimatePresence>
-      <Navbar />
+      {!isPortfolio && <Navbar />}
       <AnimatePresence
         mode="wait"
         onExitComplete={() => {
@@ -49,6 +51,7 @@ export default function App() {
       >
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Page><Index ready={!isLoading} /></Page>} />
+          <Route path="/ai-portfolio" element={<Page><Suspense fallback={<div className="min-h-screen bg-bg" />}><AiPortfolioPage /></Suspense></Page>} />
           <Route path="/consultation" element={<Page><ConsultPage /></Page>} />
           {posts.length > 0 && <Route path="/blog" element={<Page><BlogPage /></Page>} />}
           <Route path="/blog/:slug" element={<Page><PostPage /></Page>} />

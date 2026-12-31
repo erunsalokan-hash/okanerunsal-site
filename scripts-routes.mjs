@@ -13,7 +13,7 @@ await build({
   logLevel: "error",
   define: { "import.meta.env.DEV": "false" },
 });
-const { allPages, BASE, consult, films, posts, site } = await import(`./.seo-tmp.mjs?${Date.now()}`);
+const { allPages, portfolioMeta, BASE, consult, films, posts, site } = await import(`./.seo-tmp.mjs?${Date.now()}`);
 rmSync(".seo-tmp.mjs");
 
 const template = readFileSync("dist/index.html", "utf8");
@@ -46,6 +46,17 @@ for (const m of pages) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(dir + "index.html", render(m));
 }
+// Unlisted portfolio: generate a direct route but never add it to sitemap, RSS or llms.txt.
+const portfolio = portfolioMeta();
+mkdirSync("dist/ai-portfolio", { recursive: true });
+writeFileSync("dist/ai-portfolio/index.html", render(portfolio).replace('content="index, follow, max-image-preview:large"', 'content="noindex, nofollow, noarchive"'));
+// The catalog is supplied by the owner through a private CI secret, not committed to the public GitHub repository.
+// This is intentionally direct-link access, NOT authentication: anyone with the route can retrieve the catalog.
+const catalogChunks = Array.from({ length: 12 }, (_, i) => process.env[`AI_PORTFOLIO_CATALOG_${String(i+1).padStart(2,"0")}`] ?? "").join("");
+const catalogText = catalogChunks || process.env.AI_PORTFOLIO_CATALOG_JSON || "[]";
+const portfolioCatalog = JSON.parse(catalogText);
+if (!Array.isArray(portfolioCatalog)) throw new Error('AI_PORTFOLIO_CATALOG_JSON must be a JSON array');
+writeFileSync("dist/ai-portfolio/catalog.json", JSON.stringify(portfolioCatalog));
 // Bilinmeyen adresler: ana sayfa içeriği ama dizine girmesin.
 writeFileSync("dist/404.html", render(pages[0]).replace('content="index, follow, max-image-preview:large"', 'content="noindex"'));
 
