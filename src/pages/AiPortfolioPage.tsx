@@ -35,7 +35,8 @@ function normalize(w: PortfolioWork): PortfolioWork {
   return w.id === 'jail-scene' ? {...w, title:'AI Hybrid Feature Film', category:'Hybrid Film'} : w;
 }
 function metadata(w: PortfolioWork) {
-  return [w.id === 'jail-scene' ? 'Live-action → AI' : w.category, w.country, w.client].filter(Boolean).join(' · ');
+  const country = w.country && !/^(türkiye|turkiye|turkey)$/iu.test(w.country.trim()) ? w.country : undefined;
+  return [w.id === 'jail-scene' ? 'Live-action → AI' : w.category, country, w.client].filter(Boolean).join(' · ');
 }
 function PartnerMarquee() {
   return <section className="ap-marquee" aria-label="Creator programs, residency and awards">
