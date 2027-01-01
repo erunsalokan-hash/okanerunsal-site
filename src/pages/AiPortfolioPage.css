@@ -87,3 +87,17 @@
   .ap-footer span{display:none}
 }
 @media(max-width:350px){.ap-nav-label{font-size:10px}.ap-search input{width:100px}}
+
+/* Starfield — selected analog light study, confined to the featured collage. */
+.ap-collage{background:#10100f}
+.ap-starfield,.ap-film-grain{position:absolute;inset:0;pointer-events:none;z-index:0}
+.ap-starfield{background:url('/media/noise-starfield.svg') center/cover no-repeat;opacity:.82;mask-image:linear-gradient(#000 0%,#000 78%,transparent 100%);animation:ap-starfield-breathe 18s ease-in-out infinite alternate}
+.ap-starfield::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#09091133,transparent 38%,#11110f12 80%,#11110f 100%)}
+.ap-film-grain{opacity:.24;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.85' filter='url(%23noise)'/%3E%3C/svg%3E");mix-blend-mode:screen;mask-image:linear-gradient(#000,transparent 96%)}
+.ap-giant{z-index:1;color:#f1eee6;text-shadow:0 2px 28px #0002}
+.ap-descriptor{z-index:2}.ap-descriptor p{color:#eee9e4}
+.ap-collage-card .ap-media{border:1px solid #ffffff35;box-shadow:0 15px 45px #0006}
+@keyframes ap-starfield-breathe{0%{transform:scale(1.015);filter:saturate(.94)}100%{transform:scale(1.075);filter:saturate(1.12)}}
+@media(max-width:800px){.ap-starfield{background-size:auto 100%;background-position:54% center}}
+@media(prefers-reduced-motion:reduce){.ap-starfield{animation:none}}
+@media(max-width:800px){.ap-descriptor{top:2%;left:auto;right:3%}.ap-descriptor p{margin:0;font-size:7px}}

@@ -88,6 +88,7 @@ export default function AiPortfolioPage({ initialItems }: {initialItems?: Portfo
   return <main className="ap-page">
     <header className="ap-nav"><span className="ap-nav-label">Selected work / 26—27</span><nav aria-label="Portfolio navigation"><a href="#selected-work">Work</a><a href={inquiryForm} className="ap-hire" target="_blank" rel="noopener noreferrer">Hire me ↗</a></nav></header>
     <section className="ap-collage" aria-label="Featured films">
+      <div className="ap-starfield" aria-hidden="true"/><div className="ap-film-grain" aria-hidden="true"/>
       <h1 className="ap-giant">AI ARTIST</h1>
       <div className="ap-descriptor"><p>Award-winning · 2026</p></div>
       {featured.map(w=><WorkCard key={w.id} work={w} onPlay={setPlaying} featured position={preferred.indexOf(w.id)+1}/>)}
