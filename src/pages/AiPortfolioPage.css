@@ -8,7 +8,7 @@
 .ap-hire{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffffff66;border-radius:100px;padding:10px 17px;font-size:13px;white-space:nowrap;transition:background .2s,color .2s}
 .ap-hire:hover{background:#efeee7;color:#11110f}
 .ap-collage{position:relative;width:100%;max-width:1800px;margin:0 auto;aspect-ratio:1440/760;overflow:hidden;isolation:isolate}
-.ap-giant{position:absolute;top:3.7%;left:12%;font-size:clamp(100px,15.2vw,255px);font-weight:800;letter-spacing:-.09em;white-space:nowrap;margin:0;line-height:.82;color:#efeee7;pointer-events:none}
+.ap-giant{position:absolute;top:3.7%;left:20%;font-size:clamp(100px,21vw,350px);font-weight:800;letter-spacing:-.105em;white-space:nowrap;margin:0;transform:scaleX(.61);transform-origin:left top;line-height:.82;color:#efeee7;pointer-events:none}
 .ap-descriptor{position:absolute;top:3.7%;right:2%;width:auto;color:#f5f3ec}
 .ap-descriptor h1{font-size:clamp(16px,2vw,29px);line-height:1.12;font-weight:400;letter-spacing:-.055em;margin:0}
 .ap-descriptor p{font-size:10px;line-height:1.4;text-transform:uppercase;letter-spacing:.12em;margin:0;color:#b1afaa}
@@ -17,7 +17,7 @@
 .ap-collage-card[data-position="1"]{top:17.8%;left:1%;width:27%}
 .ap-collage-card[data-position="2"]{top:31.6%;left:32%;width:34%}
 .ap-collage-card[data-position="3"]{top:46.7%;left:9%;width:29%}
-.ap-collage-card[data-position="4"]{top:19.5%;right:1%;width:26%}
+.ap-collage-card[data-position="4"]{top:17.1%;right:1%;width:26%}
 .ap-collage-card[data-position="5"]{top:59.2%;right:7%;width:31%}
 .ap-collage-card[data-position="6"]{top:67.7%;left:40%;width:24%}
 .ap-media{background:#080808;overflow:hidden}
@@ -62,12 +62,18 @@
 @media(prefers-reduced-motion:reduce){.ap-marquee-track{animation:none}.ap-collage-card{transition:none}.ap-collage-card:hover,.ap-collage-card:focus-visible{transform:none}}
 @media(max-width:800px){
   .ap-nav{padding:16px 17px;font-size:11px}.ap-nav nav{gap:12px}.ap-hire{padding:9px 14px;font-size:12px}
-  .ap-collage{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding:clamp(110px,25vw,180px) 17px 20px;overflow:visible}
-  .ap-giant{top:16px;left:17px;font-size:clamp(55px,14.2vw,125px)}
+  .ap-collage{aspect-ratio:1.02;display:block;position:relative;padding:0;overflow:hidden;min-height:0}
+  .ap-giant{top:5%;left:13%;font-size:clamp(75px,25vw,180px);transform:scaleX(.54);transform-origin:left top}
   .ap-descriptor{top:calc(11px + clamp(55px,14.2vw,125px));left:20px;right:auto;width:auto}.ap-descriptor h1{font-size:18px;letter-spacing:-.04em}.ap-descriptor h1 br{display:none}.ap-descriptor p{font-size:8px;margin:5px 0 0}
-  .ap-collage-card[data-position]{position:relative;inset:auto;width:100%;transform:none}
-  .ap-collage-card:nth-of-type(even){transform:translateY(13px)}
-  .ap-collage-card .ap-caption{position:relative;opacity:1;background:transparent;padding:7px 0 2px;transition:none}
+  .ap-collage-card[data-position]{position:absolute;transform:none}
+  .ap-collage-card[data-position="1"]{top:19%;left:1%;width:42%}
+  .ap-collage-card[data-position="2"]{top:31%;left:27%;width:50%}
+  .ap-collage-card[data-position="3"]{top:49%;left:5%;width:43%}
+  .ap-collage-card[data-position="4"]{top:16%;right:1%;width:35%}
+  .ap-collage-card[data-position="5"]{top:57%;right:2%;width:43%}
+  .ap-collage-card[data-position="6"]{top:76%;left:34%;width:38%}
+  .ap-collage-card .ap-caption{position:absolute;opacity:0;background:#111d;padding:5px;transition:none}
+  .ap-collage-card:focus-visible .ap-caption{opacity:1}
   .ap-collage-card .ap-caption b{font-size:11px}.ap-collage-card .ap-caption small{font-size:8px}
   .ap-collage-card .ap-arrow{font-size:12px}
   .ap-marquee{margin:0 17px;gap:12px;padding:11px 0}
@@ -79,4 +85,4 @@
   .ap-footer{padding:22px 17px;flex-wrap:wrap;font-size:11px}
   .ap-footer span{display:none}
 }
-@media(max-width:350px){.ap-collage{padding-top:105px}.ap-descriptor{top:71px}.ap-nav-label{font-size:10px}.ap-search input{width:100px}}
+@media(max-width:350px){.ap-nav-label{font-size:10px}.ap-search input{width:100px}}
