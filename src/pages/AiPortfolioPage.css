@@ -38,11 +38,12 @@
 .ap-marquee-mask{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .ap-marquee-track{display:flex;width:max-content;animation:ap-marquee 47s linear infinite}
 .ap-logo-set{display:flex;align-items:center;gap:50px;padding-right:50px}
-.ap-logo{width:140px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px}
-.ap-logo img{display:block;width:105px;height:30px;object-fit:contain;filter:grayscale(1)}
-.ap-logo img.runway{filter:invert(1) grayscale(1);padding:2px 0}
-.ap-logo img.flick{width:35px}.ap-logo img.pollo{height:30px;width:105px;filter:none}.ap-awards-heading{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#c6c3bb;border-left:1px solid #ffffff30;padding-left:30px;white-space:nowrap}.ap-laurel{width:148px;height:82px;object-fit:contain;flex-shrink:0}
-.ap-logo small{font-size:9px;white-space:nowrap;color:#b0b0aa}
+.ap-logo{width:146px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.ap-logo-mark{height:42px;width:100%;display:flex;align-items:center;justify-content:center}
+.ap-logo img{display:block;object-fit:contain;filter:grayscale(1);max-width:100%;width:116px;height:28px}
+.ap-logo img.runway{width:112px;height:27px;filter:invert(1) grayscale(1)}
+.ap-logo img.dreamina{width:128px;height:24px}.ap-logo img.pollo{width:108px;height:29px;filter:none}.ap-logo img.flick{width:82px;height:40px;filter:none}.ap-awards-heading{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#c6c3bb;border-left:1px solid #ffffff30;padding-left:30px;white-space:nowrap}.ap-laurel{width:148px;height:82px;object-fit:contain;flex-shrink:0}
+.ap-logo small{font-size:9px;line-height:1.2;white-space:nowrap;color:#b0b0aa;min-height:11px}
 .ap-marquee:hover .ap-marquee-track{animation-play-state:paused}
 @keyframes ap-marquee{to{transform:translateX(-50%)}}
 .ap-selection{max-width:1800px;margin:auto;padding:38px 28px 48px;scroll-margin-top:15px}
@@ -77,7 +78,7 @@
   .ap-collage-card .ap-caption b{font-size:11px}.ap-collage-card .ap-caption small{font-size:8px}
   .ap-collage-card .ap-arrow{font-size:12px}
   .ap-marquee{margin:0 17px;gap:12px;padding:11px 0}
-  .ap-marquee-label{display:block;font-size:8px}.ap-logo-set{gap:30px;padding-right:30px}.ap-laurel{width:135px;height:73px}.ap-awards-heading{padding-left:18px;font-size:10px}.ap-logo{width:116px}.ap-logo img{width:86px;height:25px}.ap-logo small{font-size:8px}
+  .ap-marquee-label{display:block;font-size:8px}.ap-logo-set{gap:30px;padding-right:30px}.ap-laurel{width:135px;height:73px}.ap-awards-heading{padding-left:18px;font-size:10px}.ap-logo{width:116px;gap:6px}.ap-logo-mark{height:36px}.ap-logo img.runway{width:96px;height:24px}.ap-logo img.dreamina{width:108px;height:21px}.ap-logo img.pollo{width:94px;height:26px}.ap-logo img.flick{width:68px;height:34px}.ap-logo small{font-size:8px}
   .ap-selection{padding:28px 17px 36px}.ap-heading h2{font-size:23px}.ap-search input{width:125px;font-size:11px;padding:7px 10px}
   .ap-filters{gap:10px 15px;margin:16px 0}.ap-filters button{font-size:10px}
   .ap-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}

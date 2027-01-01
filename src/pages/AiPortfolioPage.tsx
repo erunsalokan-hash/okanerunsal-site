@@ -23,7 +23,7 @@ const partners = [
   {name:'Runway', logo:'runway.png', style:'runway', label:'Creator Partner'},
   {name:'Dreamina AI', logo:'dreamina.svg', style:'dreamina', label:'Creative Partner Program (CPP)'},
   {name:'Pollo AI', logo:'pollo.svg', style:'pollo', label:'Creative Partner Program (CPP)'},
-  {name:'Flick.art', logo:'flick.png', style:'flick', label:'Winter 2027 Filmmaker Resident'},
+  {name:'Flick.art', logo:'flick-white.svg', style:'flick', label:'Winter 2027 Filmmaker Resident'},
 ];
 const awards = [
   {img:'wacf-winner.svg', alt:'Winner – Best AI Comedy, World AI Cinema Festival 2026'},
@@ -43,7 +43,7 @@ function PartnerMarquee() {
       {[0,1].map((set)=><div className="ap-logo-set" key={set} aria-hidden={set!==0 ? true : undefined}>
         <p className="ap-marquee-label">Creator programs<br/>&amp; residency</p>
         {partners.map(partner=><div className="ap-logo" key={partner.name}>
-          <img className={partner.style} src={'/media/partners/'+partner.logo} alt={partner.name}/>
+          <div className="ap-logo-mark"><img className={partner.style} src={'/media/partners/'+partner.logo} alt={partner.name}/></div>
           <small>{partner.label}</small>
         </div>)}
         <span className="ap-awards-heading">Awards</span>
@@ -81,9 +81,10 @@ export default function AiPortfolioPage({ initialItems }: {initialItems?: Portfo
   const [filter,setFilter] = useState<Filter>('All work');
   const [playing,setPlaying] = useState<PortfolioWork|null>(null);
   const [search,setSearch] = useState('');
-  const shown = works.filter(w=>(filter==='All work'||w.category===filter)&&`${w.title} ${w.category} ${w.role} ${w.country??''} ${w.client??''} ${w.projectType??''}`.toLowerCase().includes(search.trim().toLowerCase()));
+  const remaining = works.filter(w=>!preferred.includes(w.id));
+  const shown = remaining.filter(w=>(filter==='All work'||w.category===filter)&&`${w.title} ${w.category} ${w.role} ${w.country??''} ${w.client??''} ${w.projectType??''}`.toLowerCase().includes(search.trim().toLowerCase()));
   const featured = preferred.map(id=>works.find(w=>w.id===id)).filter((w):w is PortfolioWork=>!!w);
-  const availableCategories = categories.filter(c=>c==='All work'||works.some(w=>w.category===c));
+  const availableCategories = categories.filter(c=>c==='All work'||remaining.some(w=>w.category===c));
   return <main className="ap-page">
     <header className="ap-nav"><span className="ap-nav-label">Selected work / 26—27</span><nav aria-label="Portfolio navigation"><a href="#selected-work">Work</a><a href={inquiryForm} className="ap-hire" target="_blank" rel="noopener noreferrer">Hire me ↗</a></nav></header>
     <section className="ap-collage" aria-label="Featured films">
