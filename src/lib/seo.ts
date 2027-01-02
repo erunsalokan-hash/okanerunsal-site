@@ -199,7 +199,11 @@ export function portfolioMeta(): PageMeta {
   return { path: "/ai-portfolio/", title: "Okan Erünsal | Award-winning AI artist & filmmaker", description: "Selected AI film, animation and hybrid production work by Okan Erünsal.", image: abs("/media/works/gag-bird-terror-ai-short-film.jpg"), jsonLd: [], body: "<h1>Okan Erünsal · Selected AI work</h1>" };
 }
 
+export function linksMeta(): PageMeta {
+  return { ...portfolioMeta(), path: "/links/", title: "Okan Erünsal | Filmmaker & AI artist", description: "AI work, films, consultation and blog by Okan Erünsal.", body: "" };
+}
+
 export function metaFor(pathname: string): PageMeta {
   const p = pathname.endsWith("/") ? pathname : pathname + "/";
-  return p === "/ai-portfolio/" ? portfolioMeta() : allPages().find((m) => m.path === p) ?? home();
+  return p === "/links/" ? linksMeta() : p === "/ai-portfolio/" ? portfolioMeta() : allPages().find((m) => m.path === p) ?? home();
 }

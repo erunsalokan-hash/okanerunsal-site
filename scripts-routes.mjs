@@ -1,6 +1,7 @@
 // Build sonrası: her sayfa için kendi başlığı, açıklaması, JSON-LD'si ve düz metniyle ayrı index.html,
 // ayrıca sitemap.xml, robots.txt ve llms.txt. Adresler 200 döner, arama motorları ve AI tarayıcıları metni görür.
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { build } from "esbuild";
 
 // seo.ts ve site.ts TypeScript; esbuild ile tek dosyaya çevirip içe aktarıyoruz.
@@ -13,7 +14,7 @@ await build({
   logLevel: "error",
   define: { "import.meta.env.DEV": "false" },
 });
-const { allPages, portfolioMeta, BASE, consult, films, posts, site } = await import(`./.seo-tmp.mjs?${Date.now()}`);
+const { allPages, linksMeta, portfolioMeta, BASE, consult, films, posts, site } = await import(`./.seo-tmp.mjs?${Date.now()}`);
 rmSync(".seo-tmp.mjs");
 
 const template = readFileSync("dist/index.html", "utf8");
@@ -52,13 +53,23 @@ mkdirSync("dist/ai-portfolio", { recursive: true });
 writeFileSync("dist/ai-portfolio/index.html", render(portfolio).replace('content="index, follow, max-image-preview:large"', 'content="noindex, nofollow, noarchive"'));
 // Link sayfası: doğrudan adresle açılır, dizine ve sitemap'e girmez.
 mkdirSync("dist/links", { recursive: true });
-writeFileSync("dist/links/index.html", render({ ...pages[0], path: "/links/", title: `${site.name} · Links`, body: "" }).replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"'));
+writeFileSync("dist/links/index.html", render(linksMeta()).replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"'));
 // The catalog is supplied by the owner through a private CI secret, not committed to the public GitHub repository.
 // This is intentionally direct-link access, NOT authentication: anyone with the route can retrieve the catalog.
 const catalogChunks = Array.from({ length: 12 }, (_, i) => process.env[`AI_PORTFOLIO_CATALOG_${String(i+1).padStart(2,"0")}`] ?? "").join("");
 const catalogText = catalogChunks || process.env.AI_PORTFOLIO_CATALOG_JSON || "[]";
 const portfolioCatalog = JSON.parse(catalogText);
 if (!Array.isArray(portfolioCatalog)) throw new Error('AI_PORTFOLIO_CATALOG_JSON must be a JSON array');
+// Gömülü kapak resimleri ayrı dosyaya yazılır: liste küçük iner, resimler sırayla gelir.
+mkdirSync("dist/ai-portfolio/covers", { recursive: true });
+for (const w of portfolioCatalog) {
+  const img = /^data:image\/(jpeg|png|webp);base64,(.+)$/.exec(w?.cover ?? "");
+  if (!img) continue;
+  const data = Buffer.from(img[2], "base64");
+  const name = `${createHash("sha256").update(data).digest("hex").slice(0, 16)}.${img[1] === "jpeg" ? "jpg" : img[1]}`;
+  writeFileSync(`dist/ai-portfolio/covers/${name}`, data);
+  w.cover = `/ai-portfolio/covers/${name}`;
+}
 writeFileSync("dist/ai-portfolio/catalog.json", JSON.stringify(portfolioCatalog.filter(w=>w?.id!=="introduction").map(w=>w?.id==="jail-scene"?{...w,title:"AI Hybrid Feature Film",category:"Hybrid Film"}:w)));
 // Bilinmeyen adresler: ana sayfa içeriği ama dizine girmesin.
 writeFileSync("dist/404.html", render(pages[0]).replace('content="index, follow, max-image-preview:large"', 'content="noindex"'));
