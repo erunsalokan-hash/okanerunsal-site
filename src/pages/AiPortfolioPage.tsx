@@ -67,6 +67,7 @@ function WorkCard({work, onPlay, featured=false, position}: {work:PortfolioWork;
 
 export default function AiPortfolioPage({ initialItems }: {initialItems?: PortfolioWork[]} = {}) {
   const [works, setWorks] = useState<PortfolioWork[]>(()=> (initialItems ?? portfolioWorks).filter(w=>w.id!=='introduction').map(normalize));
+  const [loading, setLoading] = useState(!initialItems);
   useEffect(() => {
     if (initialItems) return;
     const controller = new AbortController();
@@ -76,7 +77,7 @@ export default function AiPortfolioPage({ initialItems }: {initialItems?: Portfo
         if (!Array.isArray(extra)) return;
         const approved = extra.filter(w=>w && w.id && w.id!=='introduction' && w.title && w.video?.startsWith('https://www.youtube-nocookie.com/embed/')).map(normalize);
         setWorks([portfolioWorks[0], ...approved, portfolioWorks[1]]);
-      }).catch(()=>{});
+      }).catch(()=>{}).finally(()=>setLoading(false));
     return ()=>controller.abort();
   },[initialItems]);
   const [filter,setFilter] = useState<Filter>('All work');
@@ -98,7 +99,7 @@ export default function AiPortfolioPage({ initialItems }: {initialItems?: Portfo
     <section id="selected-work" className="ap-selection" aria-label="Selected work">
       <div className="ap-heading"><h2>Selected work.</h2><label className="ap-search"><span className="sr-only">Search portfolio</span><input value={search} onChange={e=>setSearch(e.target.value)} type="search" placeholder="Search work…"/></label></div>
       <div className="ap-filters" aria-label="Filter portfolio">{availableCategories.map(c=><button key={c} onClick={()=>setFilter(c)} aria-pressed={filter===c}>{c}</button>)}</div>
-      <div className="ap-grid" aria-live="polite">{shown.map(w=><WorkCard key={w.id} work={w} onPlay={setPlaying}/>)}{!shown.length&&<p className="ap-empty">No matching work.</p>}</div>
+      <div className="ap-grid" aria-live="polite">{shown.map(w=><WorkCard key={w.id} work={w} onPlay={setPlaying}/>)}{!shown.length&&<p className="ap-empty">{loading?'Loading work…':'No matching work.'}</p>}</div>
     </section>
     <footer className="ap-footer"><a className="ap-hire" href={inquiryForm} target="_blank" rel="noopener noreferrer">Hire me ↗</a><a href="mailto:erunsalokan@gmail.com">erunsalokan@gmail.com</a><span>2026—27</span></footer>
     {playing&&<VideoDialog work={playing} onClose={()=>setPlaying(null)}/>}

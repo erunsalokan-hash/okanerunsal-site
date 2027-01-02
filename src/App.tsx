@@ -9,6 +9,7 @@ import ConsultPage from "./pages/ConsultPage";
 import BlogPage from "./pages/BlogPage";
 const AiPortfolioPage = lazy(() => import("./pages/AiPortfolioPage"));
 import PostPage from "./pages/PostPage";
+import LinksPage from "./pages/LinksPage";
 import { posts } from "./data/blog";
 import { usePageMeta } from "./lib/meta";
 import { startSmoothScroll, scrollToTarget } from "./lib/smooth";
@@ -31,6 +32,7 @@ export default function App() {
   const location = useLocation();
   usePageMeta(location.pathname);
   const isPortfolio = location.pathname.replace(/\/$/, "") === "/ai-portfolio";
+  const isLinks = location.pathname.replace(/\/$/, "") === "/links";
   const [isLoading, setIsLoading] = useState(location.pathname === "/");
 
   useEffect(() => {
@@ -40,7 +42,7 @@ export default function App() {
   return (
     <>
       <AnimatePresence>{isLoading && <LoadingScreen key="loader" onComplete={() => setIsLoading(false)} />}</AnimatePresence>
-      {!isPortfolio && <Navbar />}
+      {!isPortfolio && !isLinks && <Navbar />}
       <AnimatePresence
         mode="wait"
         onExitComplete={() => {
@@ -52,6 +54,7 @@ export default function App() {
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Page><Index ready={!isLoading} /></Page>} />
           <Route path="/ai-portfolio" element={<Page><Suspense fallback={<div className="min-h-screen bg-bg" />}><AiPortfolioPage /></Suspense></Page>} />
+          <Route path="/links" element={<Page><LinksPage /></Page>} />
           <Route path="/consultation" element={<Page><ConsultPage /></Page>} />
           {posts.length > 0 && <Route path="/blog" element={<Page><BlogPage /></Page>} />}
           <Route path="/blog/:slug" element={<Page><PostPage /></Page>} />

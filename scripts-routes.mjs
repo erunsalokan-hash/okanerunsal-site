@@ -50,6 +50,9 @@ for (const m of pages) {
 const portfolio = portfolioMeta();
 mkdirSync("dist/ai-portfolio", { recursive: true });
 writeFileSync("dist/ai-portfolio/index.html", render(portfolio).replace('content="index, follow, max-image-preview:large"', 'content="noindex, nofollow, noarchive"'));
+// Link sayfası: doğrudan adresle açılır, dizine ve sitemap'e girmez.
+mkdirSync("dist/links", { recursive: true });
+writeFileSync("dist/links/index.html", render({ ...pages[0], path: "/links/", title: `${site.name} · Links`, body: "" }).replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"'));
 // The catalog is supplied by the owner through a private CI secret, not committed to the public GitHub repository.
 // This is intentionally direct-link access, NOT authentication: anyone with the route can retrieve the catalog.
 const catalogChunks = Array.from({ length: 12 }, (_, i) => process.env[`AI_PORTFOLIO_CATALOG_${String(i+1).padStart(2,"0")}`] ?? "").join("");
